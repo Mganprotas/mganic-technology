@@ -14,6 +14,45 @@ if (!function_exists('redirect')) {
     }
 }
 
+if (!function_exists('base_path')) {
+    /**
+     * Returns the URL base where this app is mounted.
+     * - If served from the domain root, returns "".
+     * - If served from /blog, returns "/blog".
+     */
+    function base_path(): string {
+        static $base = null;
+        if ($base !== null) {
+            return $base;
+        }
+
+        $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+        // SCRIPT_NAME looks like: /blog/index.php or /index.php
+        if (preg_match('#^(/[^/]+)/index\.php$#', (string)$scriptName, $m)) {
+            $base = (string)$m[1];
+        } else {
+            $base = '';
+        }
+
+        return $base;
+    }
+}
+
+if (!function_exists('asset_url')) {
+    function asset_url(string $pathFromPublic): string {
+        $pathFromPublic = ltrim($pathFromPublic, '/');
+        return base_path() . '/public/' . $pathFromPublic;
+    }
+}
+
+if (!function_exists('route_url')) {
+    /** Create internal links: route_url('index.php?path=home') */
+    function route_url(string $relative): string {
+        $relative = ltrim($relative, '/');
+        return base_path() . '/' . $relative;
+    }
+}
+
 
 if (!function_exists('is_logged_in')) {
     function is_logged_in(): bool {

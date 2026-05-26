@@ -111,7 +111,6 @@ body::before{
   z-index: 0;
   /* Try both common mount points (/blog and /) so the asset loads */
   background-image:
-    url('/blog/public/assets/mganic_background_image.jpeg'),
     url('/public/assets/mganic_background_image.jpeg');
   background-size: cover;
   background-position: center;

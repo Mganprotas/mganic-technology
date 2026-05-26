@@ -20,10 +20,10 @@
           <div class="glass rounded-4 p-4">
             <div class="fw-bold">Quick Links</div>
             <div class="d-flex flex-wrap gap-3 mt-3">
-              <a class="text-white-50 text-decoration-none" href="/blog/index.php?path=blog">Blog</a>
-              <a class="text-white-50 text-decoration-none" href="/blog/index.php?path=ai-tools">AI Tools</a>
-              <a class="text-white-50 text-decoration-none" href="/blog/index.php?path=cybersecurity">Cybersecurity</a>
-              <a class="text-white-50 text-decoration-none" href="/blog/index.php?path=contact">Contact</a>
+              <a class="text-white-50 text-decoration-none" href="<?= htmlspecialchars(route_url('index.php?path=blog'), ENT_QUOTES, 'UTF-8') ?>">Blog</a>
+              <a class="text-white-50 text-decoration-none" href="<?= htmlspecialchars(route_url('index.php?path=ai-tools'), ENT_QUOTES, 'UTF-8') ?>">AI Tools</a>
+              <a class="text-white-50 text-decoration-none" href="<?= htmlspecialchars(route_url('index.php?path=cybersecurity'), ENT_QUOTES, 'UTF-8') ?>">Cybersecurity</a>
+              <a class="text-white-50 text-decoration-none" href="<?= htmlspecialchars(route_url('index.php?path=contact'), ENT_QUOTES, 'UTF-8') ?>">Contact</a>
             </div>
             <div class="text-white-50 mt-3">© <?= date('Y') ?> Mganic Technology. All rights reserved.</div>
           </div>
@@ -33,7 +33,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/blog/public/assets/app.js"></script>
+  <script src="<?= htmlspecialchars(asset_url('assets/app.js'), ENT_QUOTES, 'UTF-8') ?>"></script>
 </body>
 </html>
+
 

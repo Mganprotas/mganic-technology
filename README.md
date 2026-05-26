@@ -7,14 +7,17 @@ A modern, futuristic, responsive tech blogging website.
 - Bootstrap (CDN)
 
 ## Requirements
-- PHP 8+ with PDO SQLite enabled
-- Apache (XAMPP) with URL access to `/blog/index.php`
+- PHP 8+
+- PDO + MySQL extension enabled (this project uses MySQL via PDO)
+- Apache (Namecheap shared hosting)
 
-## Install / Run (XAMPP)
+## Install / Run (local XAMPP)
 1. Put this folder in: `C:\xampp\htdocs\blog`
 2. Start Apache
-3. Open browser:
+3. Create/prepare your MySQL database and update DB settings in `app/config.php`
+4. Open browser:
    - `http://localhost/blog/index.php?path=home`
+
 
 ## Admin credentials (seeded)
 - Username: `mganicadmin`
@@ -22,11 +25,17 @@ A modern, futuristic, responsive tech blogging website.
 
 After login, open Dashboard and manage posts/categories via the admin links.
 
-## Database
-SQLite file is auto-created at:
-- `blog/database/mganic_technology.sqlite`
+## Database (MySQL)
+Schema is created automatically on first request (runs `app/db/migrate.php`).
 
-Schema is created automatically on first request.
+You must set these in `app/config.php` or via your hosting environment variables:
+- `DB_HOST`
+- `DB_NAME`
+- `DB_USER`
+- `DB_PASS`
+
+(Defaults in `app/config.php` target XAMPP local development.)
+
 
 ## Notes
 - This is a demo implementation. For production, add proper file upload handling,

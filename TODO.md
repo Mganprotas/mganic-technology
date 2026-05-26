@@ -1,9 +1,18 @@
-# TODO (Mobile navigation + form usability)
+# Deployment readiness checklist (Namecheap)
 
-- [ ] Inspect existing header/navbar markup and CSS affecting mobile layout.
-- [ ] Improve header navbar mobile layout: collapse behavior, spacing, and avoid horizontal overflow.
-- [ ] Improve header search input sizing and button arrangement on small screens.
-- [ ] Add mobile-friendly CSS rules (input/button min-heights, touch targets, wrapping).
-- [ ] Ensure forms (contact/login/reset/post/comments) have consistent spacing and full-width buttons on mobile.
-- [ ] Run a quick sanity check by loading key pages (home/blog/contact/login/post/dashboard) and verifying layout.
+- [x] Add base-path/url helper to avoid hardcoded `/blog/...`
+
+- [x] Replace hardcoded links/assets in templates + CSS
+  - [x] header.php
+  - [x] footer.php
+  - [x] style.css
+
+- [x] Update `app/config.php` to support production DB via env vars
+
+- [x] Update `README.md` with Namecheap upload + DB setup steps
+
+- [x] Final search to confirm no hardcoded `/blog/...` remains
+
+- [ ] Optional: add `.htaccess` instructions if clean URLs are desired
+
 

@@ -11,7 +11,7 @@ $pdo = Database::instance();
 
 // MySQL schema
 
-// Note: if you already have SQLite db files, they will no longer be used after this change.
+
 
 
 $schema = [
@@ -255,7 +255,7 @@ $count = (int)$pdo->query('SELECT COUNT(*) AS c FROM blog_posts')->fetch()['c'];
             'slug' => 'technology-tutorial-build-a-simple-blog-search-in-php',
             'category' => 'Tech Tutorials',
             'image' => '/blog/public/images/placeholder-tutorial.jpg',
-            'content' => 'This tutorial walks you through building a search feature using PHP + SQLite, with prepared statements and clean UI patterns.'
+'content' => 'This tutorial walks you through building a search feature using PHP + MySQL, with prepared statements and clean UI patterns.'
         ],
     ];
 
